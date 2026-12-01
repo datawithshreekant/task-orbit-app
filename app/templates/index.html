@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TaskOrbit</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+
+        <body>
+            <main class="container">
+                <h1>TaskOrbit</h1>
+                <p>Manage your tasks efficiently.</p>
+                <section class="summary-cards">
+
+                    <div class="card">
+                        <h3>Total Tasks</h3>
+                        <p id="total-tasks">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Completed Tasks</h3>
+                        <p id="completed-tasks">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pending Tasks</h3>
+                        <p id="pending-tasks">0</p>
+                    </div>
+
+                </section>
+
+                <section class="task-form-section">
+                    <h2>Add a New Task</h2>
+
+                    <form id="task-form">
+                        <input type="text" id="task-input" name="title"
+                        placeholder="Enter your task here..." required>
+                        <button type="submit">Add Task</button>
+                    </form>
+
+                    <div id="success-message" role="status" 
+                    aria-live="polite">
+                    </div>
+
+                </section>
+
+                <section class="listed-tasks">
+                    <h2>Your Tasks</h2>
+
+                    <div class="task-visibility-controls">
+                        <button type="button" id="view-tasks-btn">View Tasks</button>
+                        <button type="button" id="hide-tasks-btn">Hide Tasks</button>
+                    </div>
+
+                    <div class="task-filters">
+                        <button type="button" id="all-tasks-btn">All Tasks</button>
+                        <button type="button" id="pending-tasks-btn">Pending Tasks</button>
+                        <button type="button" id="completed-tasks-btn">Completed Tasks</button>
+                    </div>
+
+                    <div id="task-list">
+                        <!-- Tasks will appear here -->
+                    </div>
+
+                </section>
+                
+            </main>
+            <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+        </body>
+</html>
