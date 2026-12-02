@@ -5,13 +5,13 @@ pipeline {
 
         stage('Check Environment') {
             steps {
-                sh 'python3 --version'
+                sh 'python3.12 --version'
                 sh 'git --version'
             }
         }
         stage('Install Dependencies') {
             steps {
-                sh 'python3 -m venv .venv'
+                sh 'python3.12 -m venv .venv'
                 sh '.venv/bin/python -m pip install --upgrade pip'
                 sh '.venv/bin/python -m pip install -r requirements.txt'
             }
@@ -20,7 +20,6 @@ pipeline {
             steps {
                 sh '.venv/bin/python -m compileall -q app'
             }
-
         }
     }    
 }    
