@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Check Environment') {
+            steps {
+                sh 'python3 --version'
+                sh 'git --version'
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                sh 'python3 -m venv .venv'
+                sh '.venv/bin/python -m pip install --upgrade pip'
+                sh '.venv/bin/python -m pip install -r requirements.txt'
+            }
+        }
+        stage('Validate Application') {
+            steps {
+                sh '.venv/bin/python -m compileall -q app'
+            }
+
+        }
+    }    
+}    
+
