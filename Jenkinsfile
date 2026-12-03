@@ -25,7 +25,11 @@ pipeline {
         }
         stage('Run Tests') {
             steps {
-                sh '.venv/bin/python -m pytest -v'
+                sh '.venv/bin/python -m pytest -v --junitxml=test-results.xml'
+            }
+            post {
+                always {
+                    junit 'test-results.xml'
             }
         }
     }    
