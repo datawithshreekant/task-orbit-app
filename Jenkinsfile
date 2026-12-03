@@ -23,6 +23,11 @@ pipeline {
                 sh '.venv/bin/python -m compileall -q app'
             }
         }
+        stage('Run Tests') {
+            steps {
+                sh '.venv/bin/python -m pytest -v'
+            }
+        }
     }    
 }    
 
