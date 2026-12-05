@@ -38,16 +38,12 @@ pipeline {
         }
                
         stage('SonarQube Analysis') {
-            steps {
-                script {
-                    steps{
-                        withSonarQubeEnv('SonarCloud') {
-                        sh """
-                            export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
-                            "/opt/sonar-scanner/bin/sonar-scanner"
-                        """
-                        }        
-                    }
+            steps{
+                withSonarQubeEnv('SonarCloud') {
+                    sh """
+                        export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
+                        "/opt/sonar-scanner/bin/sonar-scanner"
+                    """                                                   
                 } 
             }
         }                              
