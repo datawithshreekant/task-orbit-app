@@ -40,7 +40,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 script {
-                    Steps{
+                    steps{
                         withSonarQubeEnv('SonarCloud') {
                         sh """
                             export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
