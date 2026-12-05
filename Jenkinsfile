@@ -9,6 +9,7 @@ pipeline {
                 sh 'git --version'
             }
         }
+
         stage('Install Dependencies') {
             steps {
                 sh 'rm -rf .venv'
@@ -18,11 +19,13 @@ pipeline {
                 sh '.venv/bin/python -m pip install -r requirements.txt'
             }
         }
+
         stage('Validate Application') {
             steps {
                 sh '.venv/bin/python -m compileall -q app'
             }
         }
+
         stage('Run Tests') {
             steps {
                 sh '.venv/bin/python -m pytest -v --junitxml=test-results.xml'
@@ -30,9 +33,24 @@ pipeline {
             post {
                 always {
                     junit 'test-results.xml'
-                }
-            }        
+                }        
+            }
         }
+               
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarCloud') {
+                        sh """
+                            export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
+                            "\${scannerHome}/bin/sonar-scanner"
+                        """
+                    }        
+                } 
+            }
+        }                      
     }    
 }    
 
