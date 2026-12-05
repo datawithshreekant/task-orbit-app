@@ -40,17 +40,17 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 script {
-                    def scannerHome = tool 'SonarScanner'
-
-                    withSonarQubeEnv('SonarCloud') {
+                    Steps{
+                        withSonarQubeEnv('SonarCloud') {
                         sh """
                             export SONAR_TOKEN="\$SONAR_AUTH_TOKEN"
-                            "\${scannerHome}/bin/sonar-scanner"
+                            "/opt/sonar-scanner/bin/sonar-scanner"
                         """
-                    }        
+                        }        
+                    }
                 } 
             }
-        }                      
+        }                              
     }    
 }    
 
