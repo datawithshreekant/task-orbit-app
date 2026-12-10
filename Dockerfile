@@ -6,4 +6,4 @@ COPY app/ ./app/
 EXPOSE 8000
 RUN useradd --create-home appuser
 USER appuser
-CMD ["gunicorn", "--bind", "0.0.0.0.:8000", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]
